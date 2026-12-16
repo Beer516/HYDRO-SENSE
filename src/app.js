@@ -202,6 +202,7 @@ async function fetchTelemetryLast30Days(client) {
   for (let from = 0; ; from += pageSize) {
     const { data, error } = await client.from('telemetry')
       .select('id,device_id,pond_id,do_mg_l,temperature_c,recorded_at,data_source')
+      .eq('data_source', 'REAL')
       .gte('recorded_at', cutoff)
       .order('recorded_at', { ascending: true })
       .order('id', { ascending: true })
