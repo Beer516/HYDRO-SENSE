@@ -19,14 +19,39 @@ function safe(v) {
   })[c]);
 }
 function pondData() {
+  const now = Date.now();
+  const OFFLINE_AFTER = 3 * 60 * 1000;
+
   return ponds.map(p => {
-    const d = devices.find(x => Number(x.pond_id) === Number(p.id));
-    const r = telemetry.find(x => Number(x.pond_id) === Number(p.id));
+    const d = devices.find(
+      x => Number(x.pond_id) === Number(p.id)
+    );
+
+    // ใช้เฉพาะข้อมูล REAL ล่าสุดของแต่ละบ่อ
+   const r = telemetry.find(
+  x =>
+    Number(x.pond_id) === Number(p.id) &&
+    x.data_source === 'REAL'
+);
+
+    const lastTime = r?.recorded_at
+      ? new Date(r.recorded_at).getTime()
+      : 0;
+
+    // ONLINE เมื่อมีข้อมูลจริงและอัปเดตไม่เกิน 3 นาที
+    const online =
+      lastTime > 0 &&
+      now - lastTime <= OFFLINE_AFTER;
+
     return {
-      id: Number(p.id), name: p.pond_name || p.pond_code || `Pond ${p.id}`,
-      do: r?.do_mg_l == null ? null : Number(r.do_mg_l),
-      temp: r?.temperature_c == null ? null : Number(r.temperature_c),
-      time: r?.recorded_at || null, online: Boolean(d?.is_online)
+      id: Number(p.id),
+      name: p.pond_name || p.pond_code || `Pond ${p.id}`,
+      do: online && r?.do_mg_l != null
+        ? Number(r.do_mg_l) : null,
+      temp: online && r?.temperature_c != null
+        ? Number(r.temperature_c) : null,
+      time: online ? r.recorded_at : null,
+      online
     };
   });
 }
@@ -49,7 +74,10 @@ function renderPonds() {
   if ($('avgdo')) $('avgdo').textContent = fmt(avg('do'));
   const cards = document.querySelectorAll('.summary-card');
   if (cards[1]?.querySelector('.metric-number strong')) cards[1].querySelector('.metric-number strong').textContent = fmt(avg('temp'));
-  if (cards[2]?.querySelector('.metric-number strong')) cards[2].querySelector('.metric-number strong').textContent = devices.filter(d => d.is_online).length;
+  if (cards[2]?.querySelector('.metric-number strong')) {
+  cards[2].querySelector('.metric-number strong').textContent =
+    data.filter(p => p.online).length;
+}
   if (cards[2]?.querySelector('.metric-number small')) cards[2].querySelector('.metric-number small').textContent = `/ ${ponds.length}`;
   if (cards[3]?.querySelector('.metric-number strong')) cards[3].querySelector('.metric-number strong').textContent = alarms.filter(a => !a.is_acknowledged).length;
   refreshCharts();
