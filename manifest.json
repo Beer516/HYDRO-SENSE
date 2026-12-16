@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "HYDRO SENSE - Aquaculture Monitoring",
+  "short_name": "HYDRO SENSE",
+  "description": "Aquaculture IoT Monitoring System - 5 Ponds",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "icons": [
+    {
+      "src": "assets/HYDRO-SENSE-App-Icon.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}

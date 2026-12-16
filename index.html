@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f">
+<meta name="description" content="HYDRO SENSE - Aquaculture IoT Monitoring System">
+
+<link rel="manifest" href="manifest.json">
+
+<link rel="icon" type="image/png" href="assets/HYDRO-SENSE-App-Icon.png">
+
+<link rel="apple-touch-icon" href="assets/HYDRO-SENSE-App-Icon.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HYDRO SENSE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>DO Monitoring | 5 Ponds</title>
 <link rel="stylesheet" href="src/styles.css">
 </head>
@@ -46,5 +57,17 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="src/supabase-config.js"></script>
 <script src="src/auth.js"></script>
-<script src="src/app.js"></script>
+<script src="src/app.js"></script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then((registration) => {
+        console.log("HYDRO SENSE PWA ready:", registration.scope);
+      })
+      .catch((error) => {
+        console.error("Service Worker registration failed:", error);
+      });
+  });
+}
+</script>
 </body></html>
