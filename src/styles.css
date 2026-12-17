@@ -184,3 +184,12 @@ nav a{cursor:pointer}
 .chart-stats b{font-size:17px;color:#e8f3fb;font-weight:650}
 .chart-box canvas{display:block;width:100%;max-width:100%}
 @media(max-width:520px){.chart-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pond-chart-legend{gap:8px 12px}}
+/* Offline status - Red */
+.pond-status.offline {
+  color: #ff4d5f !important;
+}
+
+.pond-status.offline i {
+  background: #ff4d5f !important;
+  box-shadow: 0 0 8px rgba(255, 77, 95, 0.5);
+}
